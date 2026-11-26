@@ -7,9 +7,9 @@
 
 # Pocket Grimoire
 
-**Tutti gli incantesimi, in tasca.** Prima si chiamava Compendio Arcano: i grimori, i mazzi e gli account restano dove sono. Fa parte della famiglia di [Pocket GM Screen](https://pocketgmscreen.pages.dev/) e [Pocket Bestiary](https://pocket-bestiary.pages.dev/).
+**Tutti gli incantesimi, in tasca.** Prima si chiamava Compendio Arcano e stava su gdr-sys.github.io: ora è su Cloudflare Pages (https://pocket-grimoire.pages.dev). Sul vecchio indirizzo una barra porta il grimorio salvato nel browser al nuovo con un clic (js/trasloco.js); chi usa l’accesso ritrova tutto comunque. Fa parte della famiglia di [Pocket GM Screen](https://pocketgmscreen.pages.dev/) e [Pocket Bestiary](https://pocket-bestiary.pages.dev/).
 
-[![Sito live](https://img.shields.io/badge/sito-live-2ea44f)](https://gdr-sys.github.io/Compendio-incantesimi-homebrew/)
+[![Sito live](https://img.shields.io/badge/sito-live-2ea44f)](https://pocket-grimoire.pages.dev/)
 [![Ultimo commit](https://img.shields.io/github/last-commit/gdr-sys/Compendio-incantesimi-homebrew)](https://github.com/gdr-sys/Compendio-incantesimi-homebrew/commits/main)
 [![Dimensione repo](https://img.shields.io/github/repo-size/gdr-sys/Compendio-incantesimi-homebrew)](https://github.com/gdr-sys/Compendio-incantesimi-homebrew)
 [![Issue aperte](https://img.shields.io/github/issues/gdr-sys/Compendio-incantesimi-homebrew)](https://github.com/gdr-sys/Compendio-incantesimi-homebrew/issues)
@@ -21,7 +21,7 @@
 
 L'app è **pronta all'uso**: si apre nel browser, senza installare nulla. L'account è facoltativo: senza, i dati restano sul tuo dispositivo; con l'accesso (Google o email) il grimorio ti segue su ogni dispositivo.
 
-**[Apri Pocket Grimoire](https://gdr-sys.github.io/Compendio-incantesimi-homebrew/)**
+**[Apri Pocket Grimoire](https://pocket-grimoire.pages.dev/)**
 
 <p align="center">
   <img alt="Il grimorio con le schede degli incantesimi" src="docs/media/panoramica.png" width="860">
@@ -240,7 +240,7 @@ Se il browser lo consente, dal suo menu puoi anche installare Pocket Grimoire co
 
 Non serve installare nulla.
 
-1. Apri il sito: <https://gdr-sys.github.io/Compendio-incantesimi-homebrew/>
+1. Apri il sito: <https://pocket-grimoire.pages.dev/>
 2. (Opzionale) Importa un file JSON esportato in precedenza per ripristinare i tuoi dati.
 3. Cerca un incantesimo dal database SRD oppure creane uno nuovo con il pulsante dedicato.
 4. Crea un mazzo per il tuo personaggio, stampa le carte o aprilo in modalità sessione.
