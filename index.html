@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compendio Arcano — Grimorio Homebrew</title>
+<title>Pocket Grimoire</title>
 <meta name="description" content="Grimorio di D&amp;D con incantesimi SRD 2014 e 2024 e homebrew: mazzi per personaggio, slot e concentrazione in sessione, dadi con un clic e carte da stampare.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Compendio Arcano — Grimorio Homebrew">
+<meta property="og:title" content="Pocket Grimoire · Tutti gli incantesimi, in tasca.">
 <meta property="og:description" content="Grimorio di D&amp;D con incantesimi SRD 2014 e 2024 e homebrew: mazzi per personaggio, slot e concentrazione in sessione, dadi con un clic e carte da stampare.">
 <meta property="og:url" content="https://gdr-sys.github.io/Compendio-incantesimi-homebrew/">
 <meta property="og:image" content="https://gdr-sys.github.io/Compendio-incantesimi-homebrew/assets/logo/social-preview.png">
-<link rel="icon" href="assets/icons/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" href="assets/icons/favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png?v=2">
+<link rel="icon" href="assets/icons/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="assets/icons/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
-<script>(function(){try{var q=new URLSearchParams(location.search),r=document.documentElement,c=q.get('colore')||localStorage.getItem('grim_colore'),t=q.get('tema')||localStorage.getItem('grim_theme');if(c&&/^(grafite|bosco|cuoio|inchiostro|vino|nero)$/.test(c))r.setAttribute('data-colore',c);if(t==='dark'||t==='light')r.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){try{var q=new URLSearchParams(location.search),r=document.documentElement,c=q.get('colore')||localStorage.getItem('grim_colore'),t=q.get('tema')||localStorage.getItem('grim_theme');if(c&&/^(brace|grafite|bosco|cuoio|inchiostro|vino|nero)$/.test(c))r.setAttribute('data-colore',c);if(t==='dark'||t==='light')r.setAttribute('data-theme',t);}catch(e){}})();</script>
 <meta name="theme-color" content="#F8F1ED" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#140C09" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/fonts/pocket.css">
@@ -508,6 +508,18 @@ textarea { font-family: var(--font-body); font-size: 1rem; resize: vertical; }
 }
 @keyframes toastIn { from { opacity:0; transform: translateY(10px);} to {opacity:1; transform:none;} }
 
+.app-firma { margin: 40px auto 0; padding: 32px 16px calc(96px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-family: var(--font-ui); }
+.app-firma p { margin: 0; color: var(--ink-muted); font-size: .85rem; }
+.app-firma .srd { max-width: 62ch; font-size: .78rem; }
+.famiglia { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; margin-bottom: 8px; }
+.famiglia span { width: 100%; font-size: .82rem; font-weight: 700; color: var(--ink-muted); }
+.famiglia a { display: grid; gap: 2px; padding: 12px 18px; border-radius: 16px; background: var(--surface); color: var(--ink-muted); text-decoration: none; font-size: .85rem; text-align: left; }
+.famiglia a strong { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; color: var(--ink); }
+.famiglia a:hover { background: var(--surface-2); }
+.app-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.app-social-logo { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink-muted); border: 1px solid var(--border); background: var(--bg-soft); }
+.app-social-logo svg[fill="none"] { fill: none; }
+.app-social-logo:hover, .app-social-logo:focus-visible { color: var(--accent, var(--violet)); border-color: currentColor; outline: none; }
 footer.footer-noemi {
   text-align: center; padding: 50px 10px 20px; font-family: var(--font-ui); font-size: .82em;
   color: var(--ink-muted);
@@ -562,15 +574,17 @@ footer.footer-noemi {
    Figtree, tessere tonde e piatte (niente bordi, ombre o sfumature), un solo
    colore d'accento e sette tavolozze in notte e giorno. Tutti i colori nascono
    da tre numeri: tinta del fondo (--h), tinta dell'accento (--ha), intensità (--k).
-   Nome, logo e carte da stampare restano quelli del Compendio Arcano.
+   Dal 2026-11 è Pocket Grimoire (prima Compendio Arcano): terza app della famiglia Pocket.
+   La tavolozza di base è "arcano", il viola del marchio.
    ============================================================ */
 :root {
-  --h: 40; --ha: 52; --k: 1; --ca: .17;
+  --h: 300; --ha: 295; --k: 1; --ca: .14;
   --font-display: 'Gloock', Georgia, 'Times New Roman', serif;
   --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius-sm: 12px; --radius-md: 16px; --radius-lg: 20px; --radius-xl: 24px;
 }
+:root[data-colore="brace"]      { --h: 40;  --ha: 52;  --k: 1;   --ca: .17; }
 :root[data-colore="grafite"]    { --h: 255; --ha: 255; --k: .22; --ca: .015; }
 :root[data-colore="bosco"]      { --h: 155; --ha: 135; --k: 1;   --ca: .15; }
 :root[data-colore="cuoio"]      { --h: 62;  --ha: 75;  --k: 1.4; --ca: .12; }
@@ -768,8 +782,8 @@ label.field-label { font-size: .84rem; }
     <div class="brand">
       <img class="brand-logo" src="assets/logo/icona.svg" alt="" width="48" height="48">
       <div>
-        <h1>Compendio Arcano</h1>
-        <p class="brand-sub">Grimorio Homebrew</p>
+        <h1>Pocket Grimoire</h1>
+        <p class="brand-sub">Tutti gli incantesimi, in tasca.</p>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1455,8 +1469,15 @@ label.field-label { font-size: .84rem; }
 
 <div class="toast-container" id="toastContainer"></div>
 
-<footer class="footer-noemi">
-  <p>Progetto e idea di <a href="mailto:noemi.marcolini@gmail.com" class="link-noemi">Noemi Marcolini</a></p>
+<footer class="app-firma" aria-label="Famiglia Pocket, social e diritti">
+  <nav class="famiglia" aria-label="Le altre app della famiglia">
+    <span>Della stessa famiglia</span>
+    <a href="https://pocketgmscreen.pages.dev/" target="_blank" rel="noopener"><strong>Pocket GM Screen</strong> tutta la campagna, in tasca</a>
+    <a href="https://pocket-bestiary.pages.dev/" target="_blank" rel="noopener"><strong>Pocket Bestiary</strong> tutti i mostri, in tasca</a>
+  </nav>
+  <div class="app-social"><a class="app-social-logo" href="https://www.tiktok.com/@nmarc68" target="_blank" rel="noopener" aria-label="La famiglia Pocket su TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a class="app-social-logo" href="https://www.instagram.com/pocketgmscreen/" target="_blank" rel="noopener" aria-label="La famiglia Pocket su Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="app-social-logo" href="https://www.youtube.com/@pocketgmscreen" target="_blank" rel="noopener" aria-label="La famiglia Pocket su YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg></a><a class="app-social-logo" href="https://www.pinterest.com/pocketgmscreen/" target="_blank" rel="noopener" aria-label="La famiglia Pocket su Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 0 0-4 21.2c-.1-.9-.2-2.2 0-3.2l1.3-5.5s-.3-.7-.3-1.7c0-1.6.9-2.8 2.1-2.8 1 0 1.5.7 1.5 1.6 0 1-.6 2.5-1 3.9-.3 1.2.6 2.1 1.7 2.1 2.1 0 3.7-2.2 3.7-5.4 0-2.8-2-4.8-4.9-4.8-3.4 0-5.3 2.5-5.3 5.1 0 1 .4 2.1.9 2.7.1.1.1.2.1.4l-.3 1.4c0 .2-.2.3-.4.2-1.5-.7-2.4-2.9-2.4-4.7 0-3.8 2.8-7.3 8-7.3 4.2 0 7.4 3 7.4 7 0 4.1-2.6 7.5-6.3 7.5-1.2 0-2.4-.6-2.8-1.4l-.8 2.9c-.3 1.1-1 2.4-1.5 3.2A11 11 0 1 0 12 1Z"/></svg></a><a class="app-social-logo" href="https://gdr-sys.itch.io/pocket-gm-screen" target="_blank" rel="noopener" aria-label="La famiglia Pocket su itch.io" title="itch.io"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9.5 4.6 4h14.8L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v7.5h14V12"/><path d="M10.5 19.5v-4h3v4"/></svg></a></div>
+  <p>© 2026 Pocket Grimoire · Noemi Marcolini</p>
+  <p class="srd">Incantesimi dal System Reference Document 5.1 e 5.2.1 di Wizards of the Coast (CC-BY-4.0). Progetto indipendente, non affiliato a Wizards of the Coast.</p>
 </footer>
 
 <script>
@@ -1980,12 +2001,12 @@ const SRD_SPELLS = [{"id":"srd_aiuto_2014","nome":"Aiuto","livello":2,"edizione"
 
     // Tavolozze di Pocket GM Screen: stessi nomi e stessi colori dell'app.
     const TAVOLOZZE = [
-      ['brace', 'Brace', 40, 52, 1, .17], ['grafite', 'Grafite', 255, 255, .22, .015], ['bosco', 'Bosco', 155, 135, 1, .15], ['cuoio', 'Cuoio', 62, 75, 1.4, .12],
+      ['arcano', 'Arcano', 300, 295, 1, .14], ['brace', 'Brace', 40, 52, 1, .17], ['grafite', 'Grafite', 255, 255, .22, .015], ['bosco', 'Bosco', 155, 135, 1, .15], ['cuoio', 'Cuoio', 62, 75, 1.4, .12],
       ['inchiostro', 'Inchiostro', 262, 232, 1.3, .14], ['vino', 'Vino', 8, 14, 1.2, .17], ['nero', 'Nero', 80, 85, 0, .14]
     ];
     function disegnaTavolozze() {
       const g = document.getElementById('tavolozzeGriglia'); if (!g) return;
-      const att = document.documentElement.getAttribute('data-colore') || 'brace';
+      const att = document.documentElement.getAttribute('data-colore') || 'arcano';
       g.innerHTML = TAVOLOZZE.map(([id, nome, h, ha, k, ca]) => {
         const fondo = id === 'nero' ? '#111' : `oklch(24% ${(.035 * k).toFixed(3)} ${h})`, ac = `oklch(70% ${ca} ${ha})`;
         return `<button type="button" class="tavolozza" role="menuitemradio" aria-pressed="${id === att}" onclick="scegliTavolozza('${id}')"><i style="background:conic-gradient(${ac} 0 50%, ${fondo} 0 100%)"></i>${nome}</button>`;
@@ -2001,7 +2022,7 @@ const SRD_SPELLS = [{"id":"srd_aiuto_2014","nome":"Aiuto","livello":2,"edizione"
     }
     function scegliTavolozza(id) {
       const r = document.documentElement;
-      if (id === 'brace') r.removeAttribute('data-colore'); else r.setAttribute('data-colore', id);
+      if (id === 'arcano') r.removeAttribute('data-colore'); else r.setAttribute('data-colore', id);
       safeSetItem('grim_colore', id);
       disegnaTavolozze();
     }

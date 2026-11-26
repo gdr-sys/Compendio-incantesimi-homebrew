@@ -1,11 +1,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-orizzontale-scuro.png">
-    <img alt="Compendio Arcano" src="assets/logo/logo-orizzontale-chiaro.png" width="520">
+    <img alt="Pocket Grimoire" src="assets/logo/logo-orizzontale-chiaro.png" width="520">
   </picture>
 </p>
 
-# Compendio Incantesimi Homebrew
+# Pocket Grimoire
+
+**Tutti gli incantesimi, in tasca.** Prima si chiamava Compendio Arcano: i grimori, i mazzi e gli account restano dove sono. Fa parte della famiglia di [Pocket GM Screen](https://pocketgmscreen.pages.dev/) e [Pocket Bestiary](https://pocket-bestiary.pages.dev/).
 
 [![Sito live](https://img.shields.io/badge/sito-live-2ea44f)](https://gdr-sys.github.io/Compendio-incantesimi-homebrew/)
 [![Ultimo commit](https://img.shields.io/github/last-commit/gdr-sys/Compendio-incantesimi-homebrew)](https://github.com/gdr-sys/Compendio-incantesimi-homebrew/commits/main)
@@ -15,11 +17,11 @@
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/it/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/it/docs/Web/JavaScript)
 
-**Compendio Incantesimi Homebrew** è un'applicazione web "all-in-one" pensata per Dungeon Master e giocatori di D&D che vogliono un unico posto dove organizzare incantesimi ufficiali (SRD 2014 e 2024) e creazioni originali (Homebrew), trasformarli in vere carte da stampare e tenerli sotto mano durante la partita.
+**Pocket Grimoire** è un'applicazione web "all-in-one" pensata per Dungeon Master e giocatori di D&D che vogliono un unico posto dove organizzare incantesimi ufficiali (SRD 2014 e 2024) e creazioni originali (Homebrew), trasformarli in vere carte da stampare e tenerli sotto mano durante la partita.
 
 L'app è **pronta all'uso**: si apre nel browser, senza installare nulla. L'account è facoltativo: senza, i dati restano sul tuo dispositivo; con l'accesso (Google o email) il grimorio ti segue su ogni dispositivo.
 
-**[Apri il Compendio](https://gdr-sys.github.io/Compendio-incantesimi-homebrew/)**
+**[Apri Pocket Grimoire](https://gdr-sys.github.io/Compendio-incantesimi-homebrew/)**
 
 <p align="center">
   <img alt="Il grimorio con le schede degli incantesimi" src="docs/media/panoramica.png" width="860">
@@ -70,7 +72,7 @@ L'app è **pronta all'uso**: si apre nel browser, senza installare nulla. L'acco
 - **Interfaccia responsive**: layout ottimizzato sia per desktop sia per l'uso da smartphone.
 
 <p align="center">
-  <img alt="Il Compendio con il tema scuro" src="docs/media/tema-scuro.png" width="560">
+  <img alt="Pocket Grimoire con il tema scuro" src="docs/media/tema-scuro.png" width="560">
   <img alt="Un mazzo aperto su smartphone" src="docs/media/telefono.png" width="200">
 </p>
 
@@ -228,11 +230,11 @@ Chi riceve un mazzo deve confermare l'importazione. Gli incantesimi vengono aggi
 
 ## Uso offline e installazione
 
-Dopo la prima visita al sito con la connessione attiva, il Compendio si apre anche offline, comodo dove il segnale è scarso. Quando sei online vengono sempre caricati gli aggiornamenti più recenti.
+Dopo la prima visita al sito con la connessione attiva, Pocket Grimoire si apre anche offline, comodo dove il segnale è scarso. Quando sei online vengono sempre caricati gli aggiornamenti più recenti.
 
 Il font delle carte è incluso; senza connessione, i caratteri dell'interfaccia possono essere sostituiti da quelli del sistema. Le immagini che hai inserito tramite un indirizzo web richiedono la connessione.
 
-Se il browser lo consente, dal suo menu puoi anche installare il Compendio come app. L'uso offline funziona dal sito, non aprendo `index.html` direttamente dal disco.
+Se il browser lo consente, dal suo menu puoi anche installare Pocket Grimoire come app. L'uso offline funziona dal sito, non aprendo `index.html` direttamente dal disco.
 
 ## Come iniziare
 

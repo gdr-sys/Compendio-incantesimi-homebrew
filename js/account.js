@@ -1,4 +1,4 @@
-// Account facoltativo (Firebase). Senza accesso il Compendio resta com'è: tutto nel browser.
+// Account facoltativo (Firebase), condiviso con Pocket Bestiary. Senza accesso Pocket Grimoire resta com'è: tutto nel browser.
 // Con l'accesso grimorio, mazzi, classi e formati si salvano anche online e si ritrovano su
 // ogni dispositivo; in più si possono creare link brevi di condivisione, anche con le immagini.
 // Firebase si scarica solo quando serve (accesso già fatto, pannello aperto o link breve),
