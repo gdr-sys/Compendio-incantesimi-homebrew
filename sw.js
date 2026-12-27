@@ -1,11 +1,12 @@
 // Pocket Grimoire (prima Compendio Arcano): permette di aprire l'app senza connessione. Prova sempre prima la rete, così gli
 // aggiornamenti del sito arrivano subito, e usa la copia salvata solo se la rete manca o tarda.
-const CACHE = 'compendio-arcano-v9';
+const CACHE = 'compendio-arcano-v10';
 const CORE = [
   './',
   'manifest.webmanifest',
   'assets/fonts/pocket.css',
   'assets/account.css',
+  'assets/famiglia.css', 'assets/famiglia/gm.svg', 'assets/famiglia/hero.svg', 'assets/famiglia/bestiary.svg', 'assets/famiglia/inventory.svg',
   'js/trasloco.js',
   'assets/scene/grimorio.webp',
   'js/account.js',

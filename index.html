@@ -511,11 +511,6 @@ textarea { font-family: var(--font-body); font-size: 1rem; resize: vertical; }
 .app-firma { margin: 40px auto 0; padding: 32px 16px calc(96px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-family: var(--font-ui); }
 .app-firma p { margin: 0; color: var(--ink-muted); font-size: .85rem; }
 .app-firma .srd { max-width: 62ch; font-size: .78rem; }
-.famiglia { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; margin-bottom: 8px; }
-.famiglia span { width: 100%; font-size: .82rem; font-weight: 700; color: var(--ink-muted); }
-.famiglia a { display: grid; gap: 2px; padding: 12px 18px; border-radius: 16px; background: var(--surface); color: var(--ink-muted); text-decoration: none; font-size: .85rem; text-align: left; }
-.famiglia a strong { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; color: var(--ink); }
-.famiglia a:hover { background: var(--surface-2); }
 .app-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .app-social-logo { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink-muted); border: 1px solid var(--border); background: var(--bg-soft); }
 .app-social-logo svg[fill="none"] { fill: none; }
@@ -788,6 +783,7 @@ label.field-label { font-size: .84rem; }
 @media (max-width: 640px) { .scena-grim { min-height: 150px; border-radius: 18px; margin-bottom: 16px; } .scena-testo { padding: 18px 18px 16px; } .scena-testo p { font-size: .92rem; } }
 </style>
 <link rel="stylesheet" href="assets/account.css">
+<link rel="stylesheet" href="assets/famiglia.css">
 </head>
 <body>
 <div class="app-shell">
@@ -807,6 +803,7 @@ label.field-label { font-size: .84rem; }
       <button class="icon-btn" onclick="exportData()" title="Esporta il grimorio (JSON)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M6 12l6 6 6-6"/><path d="M5 21h14"/></svg></button>
       <button class="icon-btn" onclick="document.getElementById('importFile').click()" title="Importa un grimorio (JSON)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8"/><path d="M6 12l6-6 6 6"/><path d="M5 21h14"/></svg></button>
       <input type="file" id="importFile" class="hidden" accept=".json" onchange="importData(event)">
+      <button class="icon-btn" onclick="document.getElementById('famigliaModal').classList.add('open')" title="Altre app Pocket e Ko-fi" aria-label="Altre app Pocket e Ko-fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
       <button class="icon-btn" onclick="confirmReset()" title="Reset totale"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
       <button class="btn btn-violet" onclick="openBackModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px; margin-right:4px;"><path d="M12 22a10 10 0 1 1 10-10c0 2-1 3-3 3h-2.5a1.5 1.5 0 0 0-1 2.6c.6.6.9 1.3.5 2A2 2 0 0 1 12 22Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg>Stile carte</button>
       <button class="btn btn-primary" onclick="openPdfModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px; margin-right:4px;"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>Stampa carte</button>
@@ -1179,6 +1176,22 @@ label.field-label { font-size: .84rem; }
   </div>
 </div>
 
+<div class="modal-overlay" id="famigliaModal" onclick="if(event.target===this) closeOverlay('famigliaModal')">
+  <div class="modal" style="max-width:520px;">
+    <div class="field-row"><h2>Altre app Pocket</h2><button class="close-x" onclick="closeOverlay('famigliaModal')" aria-label="Chiudi">✕</button></div>
+    <div class="fam">
+      <nav class="fam-griglia" aria-label="Le altre app Pocket">
+        <a href="https://pocketgmscreen.pages.dev/" target="_blank" rel="noopener"><img src="assets/famiglia/gm.svg" width="34" height="34" alt="" loading="lazy"><strong>Pocket GM Screen</strong><span>Per il master: tutta la campagna</span></a>
+        <a href="https://pocket-hero.pages.dev/" target="_blank" rel="noopener"><img src="assets/famiglia/hero.svg" width="34" height="34" alt="" loading="lazy"><strong>Pocket Hero</strong><span>Per chi gioca: la scheda</span></a>
+        <a href="https://pocket-bestiary.pages.dev/" target="_blank" rel="noopener"><img src="assets/famiglia/bestiary.svg" width="34" height="34" alt="" loading="lazy"><strong>Pocket Bestiary</strong><span>I mostri, anche in carte</span></a>
+        <a href="https://pocket-inventory.pages.dev/" target="_blank" rel="noopener"><img src="assets/famiglia/inventory.svg" width="34" height="34" alt="" loading="lazy"><strong>Pocket Inventory</strong><span>Gli oggetti, anche in carte</span></a>
+      </nav>
+      <a class="fam-tutte" href="https://pocketgmscreen.pages.dev/scopri/app.html" target="_blank" rel="noopener">Cosa fa ogni app</a>
+      <div class="fam-kofi"><p>Sono tutte gratis e senza pubblicità. Se ti fanno comodo al tavolo, puoi darmi una mano.</p><a href="https://ko-fi.com/noemimarcolini" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2.5M12 3v2.5"/></svg>Offrimi un caffè su Ko-fi</a></div>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="confirmModal">
   <div class="modal" style="max-width:400px;">
     <h2 style="font-size:1.15rem;">⚠️ Conferma richiesta</h2>
@@ -1491,13 +1504,17 @@ label.field-label { font-size: .84rem; }
 <div class="toast-container" id="toastContainer"></div>
 
 <footer class="app-firma" aria-label="Famiglia Pocket, social e diritti">
-  <nav class="famiglia" aria-label="Le altre app della famiglia">
-    <span>Della stessa famiglia</span>
-    <a href="https://pocketgmscreen.pages.dev/" target="_blank" rel="noopener"><strong>Pocket GM Screen</strong> tutta la campagna, in tasca</a>
-    <a href="https://pocket-bestiary.pages.dev/" target="_blank" rel="noopener"><strong>Pocket Bestiary</strong> tutti i mostri, in tasca</a>
-    <a href="https://pocket-inventory.pages.dev/" target="_blank" rel="noopener"><strong>Pocket Inventory</strong> tutto l’inventario, in tasca</a>
-    <a href="https://pocket-hero.pages.dev/" target="_blank" rel="noopener"><strong>Pocket Hero</strong> la scheda del tuo personaggio, in tasca</a>
-  </nav>
+  <div class="fam">
+    <h2 class="fam-titolo">Le altre app Pocket</h2>
+    <nav class="fam-griglia" aria-label="Le altre app Pocket">
+      <a href="https://pocketgmscreen.pages.dev/" target="_blank" rel="noopener"><img src="assets/famiglia/gm.svg" width="34" height="34" alt="" loading="lazy"><strong>Pocket GM Screen</strong><span>Per il master: tutta la campagna</span></a>
+      <a href="https://pocket-hero.pages.dev/" target="_blank" rel="noopener"><img src="assets/famiglia/hero.svg" width="34" height="34" alt="" loading="lazy"><strong>Pocket Hero</strong><span>Per chi gioca: la scheda</span></a>
+      <a href="https://pocket-bestiary.pages.dev/" target="_blank" rel="noopener"><img src="assets/famiglia/bestiary.svg" width="34" height="34" alt="" loading="lazy"><strong>Pocket Bestiary</strong><span>I mostri, anche in carte</span></a>
+      <a href="https://pocket-inventory.pages.dev/" target="_blank" rel="noopener"><img src="assets/famiglia/inventory.svg" width="34" height="34" alt="" loading="lazy"><strong>Pocket Inventory</strong><span>Gli oggetti, anche in carte</span></a>
+    </nav>
+    <a class="fam-tutte" href="https://pocketgmscreen.pages.dev/scopri/app.html" target="_blank" rel="noopener">Cosa fa ogni app</a>
+    <div class="fam-kofi"><p>Sono tutte gratis e senza pubblicità. Se ti fanno comodo al tavolo, puoi darmi una mano.</p><a href="https://ko-fi.com/noemimarcolini" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2.5M12 3v2.5"/></svg>Offrimi un caffè su Ko-fi</a></div>
+  </div>
   <div class="app-social"><a class="app-social-logo" href="https://www.tiktok.com/@nmarc68" target="_blank" rel="noopener" aria-label="La famiglia Pocket su TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a class="app-social-logo" href="https://www.instagram.com/pocketgmscreen/" target="_blank" rel="noopener" aria-label="La famiglia Pocket su Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="app-social-logo" href="https://www.youtube.com/@pocketgmscreen" target="_blank" rel="noopener" aria-label="La famiglia Pocket su YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg></a><a class="app-social-logo" href="https://www.pinterest.com/pocketgmscreen/" target="_blank" rel="noopener" aria-label="La famiglia Pocket su Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 0 0-4 21.2c-.1-.9-.2-2.2 0-3.2l1.3-5.5s-.3-.7-.3-1.7c0-1.6.9-2.8 2.1-2.8 1 0 1.5.7 1.5 1.6 0 1-.6 2.5-1 3.9-.3 1.2.6 2.1 1.7 2.1 2.1 0 3.7-2.2 3.7-5.4 0-2.8-2-4.8-4.9-4.8-3.4 0-5.3 2.5-5.3 5.1 0 1 .4 2.1.9 2.7.1.1.1.2.1.4l-.3 1.4c0 .2-.2.3-.4.2-1.5-.7-2.4-2.9-2.4-4.7 0-3.8 2.8-7.3 8-7.3 4.2 0 7.4 3 7.4 7 0 4.1-2.6 7.5-6.3 7.5-1.2 0-2.4-.6-2.8-1.4l-.8 2.9c-.3 1.1-1 2.4-1.5 3.2A11 11 0 1 0 12 1Z"/></svg></a><a class="app-social-logo" href="https://gdr-sys.itch.io/pocket-gm-screen" target="_blank" rel="noopener" aria-label="La famiglia Pocket su itch.io" title="itch.io"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9.5 4.6 4h14.8L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v7.5h14V12"/><path d="M10.5 19.5v-4h3v4"/></svg></a></div>
   <p>© 2026 Pocket Grimoire · Noemi Marcolini</p>
   <p class="srd">Incantesimi dal System Reference Document 5.1 e 5.2.1 di Wizards of the Coast (CC-BY-4.0). Progetto indipendente, non affiliato a Wizards of the Coast.</p>

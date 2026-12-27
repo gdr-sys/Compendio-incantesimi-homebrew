@@ -1,0 +1,20 @@
+/* FAMIGLIA.CSS — Le altre app Pocket e Ko-fi: stesso file in tutte le app Pocket, cambiarlo ovunque.
+   I colori vengono dal testo della pagina, cosi' segue tema e tavolozza di ogni app. */
+.fam { width: 100%; max-width: 860px; margin: 0 auto; color: var(--testo, var(--text-primary, var(--ink))); text-align: center; }
+.fam .fam-titolo { margin: 0 0 14px; font: 400 1.35rem/1.2 var(--font-titoli, var(--font-display)); letter-spacing: 0; text-transform: none; color: inherit; }
+.fam-griglia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fam .fam-griglia a { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 16px; border-radius: 16px; background: color-mix(in oklch, currentColor 7%, transparent); color: inherit; font-weight: 400; text-align: left; text-decoration: none; transition: background-color .15s; }
+.fam .fam-griglia a:hover { background: color-mix(in oklch, currentColor 13%, transparent); color: inherit; }
+.fam-griglia img, .fam-griglia a > svg { width: 46px; height: 46px; margin-bottom: 8px; border-radius: 12px; }
+.fam-griglia a > svg { padding: 10px; background: color-mix(in oklch, currentColor 12%, transparent); }
+.fam-griglia strong { font: 400 1.08rem/1.2 var(--font-titoli, var(--font-display)); }
+.fam-griglia span { font-size: .88rem; line-height: 1.4; color: color-mix(in oklch, currentColor 78%, transparent); }
+.fam-kofi { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 10px 0 14px; }
+.fam .fam-kofi p { max-width: 44ch; text-wrap: balance; margin: 0; font-size: .95rem; line-height: 1.5; color: color-mix(in oklch, currentColor 85%, transparent); }
+.fam .fam-kofi a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 20px; border-radius: 999px; background: color-mix(in oklch, currentColor 12%, transparent); color: inherit; font-size: .98rem; font-weight: 700; text-decoration: none; transition: background-color .15s; }
+.fam .fam-kofi a:hover { background: color-mix(in oklch, currentColor 20%, transparent); color: inherit; }
+.fam a.fam-tutte { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0 12px; color: inherit; font-size: .98rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.fam-kofi svg { fill: none; stroke: currentColor; }
+.fam a:focus-visible { outline: 3px solid var(--ac, var(--accent-primary, currentColor)); outline-offset: 2px; }
+@media (min-width: 760px) { .app-firma .fam-griglia { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media print { .fam { display: none !important; } }
