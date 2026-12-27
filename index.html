@@ -1167,6 +1167,7 @@ label.field-label { font-size: .84rem; }
     <p class="field-hint" id="shareWarn"></p>
     <div id="shareBreve" class="share-breve"></div>
     <button class="btn btn-ghost btn-sm" onclick="downloadShareFile()">Scarica come file</button>
+    <a class="btn btn-ghost btn-sm" id="shareGmScreen" target="_blank" rel="noopener" style="text-decoration:none;display:none;">Manda a Pocket GM Screen</a>
   </div>
 </div>
 
@@ -4684,7 +4685,18 @@ const SRD_SPELLS = [{"id":"srd_aiuto_2014","nome":"Aiuto","livello":2,"edizione"
         if (link.length > SHARE_LINK_WARN_LENGTH) notes.push('Questo link è molto lungo e alcune app potrebbero tagliarlo: in quel caso usa il file.');
         if (list.some(function (s) { return s.image || s.backImage; })) notes.push('Le immagini viaggiano solo con il file, non con il link.');
         document.getElementById('shareWarn').textContent = notes.join(' ');
+        await prepareGmScreenLink(list);
         document.getElementById('shareModal').classList.add('open');
+    }
+    // Gli incantesimi creati o cambiati da te arrivano tra gli homebrew di Pocket GM Screen; quelli del
+    // manuale ci sono già. Il link è pronto prima del tocco, così il browser non blocca la nuova pagina.
+    async function prepareGmScreenLink(list) {
+        var a = document.getElementById('shareGmScreen');
+        var own = list.filter(function (s) { return !isPristineSrd(s); });
+        a.style.display = own.length ? '' : 'none';
+        if (!own.length) return;
+        var m = location.hostname.match(/^([\w-]+)\.pocket-grimoire\.pages\.dev$/);
+        a.href = 'https://' + (m ? m[1] + '.' : '') + 'pocketgmscreen.pages.dev/#ricevi=' + await encodeShareCode(buildSharePayload(own, '', false));
     }
     function shareDeck(id) {
         var d = deckById(id);
