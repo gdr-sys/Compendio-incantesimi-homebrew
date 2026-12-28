@@ -1,0 +1,53 @@
+Copyright (c) 2026 Noemi Marcolini. Tutti i diritti riservati.
+All rights reserved.
+
+ITALIANO
+
+Il codice sorgente, la grafica, i testi originali, le icone e il logo di
+Pocket Grimoire sono opera di Noemi Marcolini e sono protetti dal diritto d'autore.
+È consentito usare gratuitamente l'app pubblicata.
+
+Senza il permesso scritto dell'autrice non è consentito copiare, modificare,
+distribuire, ripubblicare, vendere o usare in altri progetti, in tutto o in
+parte, il codice o gli altri materiali di questo repository. Poter leggere il
+codice su GitHub non concede alcuna licenza.
+
+Per richieste di permesso: https://github.com/gdr-sys/Compendio-incantesimi-homebrew/issues
+
+MATERIALE DI TERZI
+
+I dati di gioco provengono dal System Reference Document 5.1 e 5.2.1 di Wizards of the Coast LLC
+(https://www.dndbeyond.com/srd), licenza Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
+Quei dati restano sotto la loro licenza e non sono coperti dalla riserva qui sopra. Pocket Grimoire è un
+progetto indipendente, non affiliato a Wizards of the Coast né da essa approvato.
+
+Le schede degli incantesimi aggiunte da altre persone tramite GitHub, e le altre modifiche inviate da
+loro, restano dei rispettivi autori. Il carattere Gelasio in assets/fonts è distribuito con licenza SIL Open
+Font License. Niente di questo è coperto dalla riserva qui sopra.
+
+Le librerie esterne usate dal progetto restano sotto le rispettive licenze.
+
+ENGLISH
+
+The source code, design, original text, icons and logo of Pocket Grimoire are
+the work of Noemi Marcolini and are protected by copyright. You may use the
+published app free of charge. You may not copy, modify, distribute, republish,
+sell or reuse the code or other materials in this repository, in whole or in
+part, without the author's written permission. Being able to read the code on
+GitHub does not grant any license.
+
+Permission requests: https://github.com/gdr-sys/Compendio-incantesimi-homebrew/issues
+
+THIRD-PARTY MATERIAL
+
+Game data comes from the System Reference Document 5.1 and 5.2.1 by Wizards of the Coast LLC
+(https://www.dndbeyond.com/srd), under the Creative Commons Attribution 4.0 license
+(https://creativecommons.org/licenses/by/4.0/legalcode). It remains under its own license and is
+not covered by the reservation above. This is an independent project, not affiliated with or endorsed by
+Wizards of the Coast.
+
+Spell entries and other changes contributed by other people through GitHub remain the property of their
+authors. The Gelasio font in assets/fonts is distributed under the SIL Open Font License. None of this is
+covered by the reservation above.
+
+External libraries used by the project remain under their own licenses.

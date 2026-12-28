@@ -303,3 +303,7 @@ docs/media/            Immagini e animazioni di questo README
 ## Contribuire
 
 Segnalazioni di problemi e proposte di miglioramento sono benvenute tramite la sezione [Issue](https://github.com/gdr-sys/Compendio-incantesimi-homebrew/issues) del repository. Per aggiungere nuovi incantesimi segui la guida in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licenza
+
+© 2026 Noemi Marcolini. Tutti i diritti riservati. L'app pubblicata si usa gratis; per copiare, modificare, ripubblicare o riusare il codice serve il permesso scritto dell'autrice. Testo completo in [LICENSE](LICENSE). I dati di gioco vengono dal System Reference Document 5.1 e 5.2.1 di Wizards of the Coast, licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Le schede aggiunte da altre persone restano dei rispettivi autori.
