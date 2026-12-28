@@ -379,7 +379,7 @@
                 '<button class="btn btn-ghost" type="button" onclick="Account.registrati()">Crea account</button></div>' +
                 '<button class="acc-link" type="button" onclick="Account.recupera()">Password dimenticata?</button>' +
                 '</form>' +
-                '<p class="field-hint">I dati dell\'account sono conservati su Google Firebase e servono solo a ritrovare il tuo grimorio. Puoi eliminare account e dati quando vuoi da qui.</p>';
+                '<p class="field-hint">I dati dell\'account sono conservati su Google Firebase e servono solo a ritrovare il tuo grimorio. Puoi eliminare account e dati quando vuoi da qui. <a href="privacy" target="_blank" rel="noopener">Privacy e cookie</a></p>';
             return;
         }
         var google = (utente.providerData || []).some(function (p) { return p.providerId === 'google.com'; });
@@ -561,29 +561,33 @@
                 });
             });
         },
+        // Prima la riconferma, poi i dati (anche di Pocket Bestiary e Inventory: l'account è lo stesso), per ultimo l'account
         elimina: function () {
-            customConfirm('Eliminare l\'account e tutto ciò che contiene online (grimorio e link condivisi)? Su questo dispositivo il grimorio resta. L\'azione non è reversibile.').then(function (ok) {
-                if (!ok || !utente) return;
-                var f = fb.f, db = fb.db, uid = utente.uid;
-                Promise.all([
-                    f.getDocs(f.collection(db, 'utenti', uid, 'incantesimi')),
-                    f.getDocs(f.query(f.collection(db, 'condivisi'), f.where('autore', '==', uid)))
-                ]).then(function (r) {
-                    var refs = [f.doc(db, 'utenti', uid, 'dati', 'impostazioni')];
-                    r[0].forEach(function (d) { refs.push(d.ref); });
-                    r[1].forEach(function (d) { refs.push(d.ref); });
-                    var p = Promise.resolve();
-                    for (var i = 0; i < refs.length; i += 400) (function (pezzo) {
-                        p = p.then(function () { var wb = f.writeBatch(db); pezzo.forEach(function (x) { wb.delete(x); }); return wb.commit(); });
-                    })(refs.slice(i, i + 400));
-                    return p;
-                }).then(function () {
-                    return utente.delete();
-                }).then(function () {
-                    scrivi(K_BASE, null);
-                    closeOverlay('accountModal');
-                    toast('Account eliminato', '✓', 5000);
-                }).catch(function (e) { toast(messaggio(e), '⚠️', 8000); });
+            if (!utente) return;
+            var tipi = (utente.providerData || []).map(function (p) { return p.providerId; });
+            var conPw = tipi.indexOf('password') >= 0 && tipi.indexOf('google.com') < 0;
+            EliminaAccount.chiedi({
+                cancella: ['L’account, che è lo stesso di Pocket Bestiary, Pocket Inventory e Pocket Grimoire.', 'Tutto quello che hai salvato online in queste tre app: incantesimi, mostri, oggetti, mazzi, immagini e link condivisi.'],
+                resta: ['Quello che vedi su questo dispositivo. Per sicurezza salvalo prima in un file.'],
+                password: conPw,
+                messaggio: messaggio,
+                esegui: function (pw) {
+                    var f = fb.f, db = fb.db, u = utente, uid = u.uid;
+                    var conferma = conPw ? fb.a.reauthenticateWithCredential(u, fb.a.EmailAuthProvider.credential(u.email, pw)) : fb.a.reauthenticateWithPopup(u, new fb.a.GoogleAuthProvider());
+                    return conferma.then(function () {
+                        return Promise.all(['incantesimi', 'bestiario', 'inventario'].map(function (c) { return f.getDocs(f.collection(db, 'utenti', uid, c)); })
+                            .concat([f.getDocs(f.query(f.collection(db, 'condivisi'), f.where('autore', '==', uid)))]));
+                    }).then(function (r) {
+                        var refs = [f.doc(db, 'utenti', uid, 'dati', 'impostazioni'), f.doc(db, 'utenti', uid, 'bestiario_dati', 'stato'), f.doc(db, 'utenti', uid, 'inventario_dati', 'stato')];
+                        r.forEach(function (s) { s.forEach(function (d) { refs.push(d.ref); }); });
+                        var p = Promise.resolve();
+                        for (var i = 0; i < refs.length; i += 400) (function (pezzo) {
+                            p = p.then(function () { var wb = f.writeBatch(db); pezzo.forEach(function (x) { wb.delete(x); }); return wb.commit(); });
+                        })(refs.slice(i, i + 400));
+                        return p;
+                    }).then(function () { return fb.a.deleteUser(u); });
+                },
+                fatto: function () { scrivi(K_BASE, null); closeOverlay('accountModal'); toast('Account eliminato', '✓', 5000); }
             });
         },
         creaLinkBreve: creaLinkBreve,
