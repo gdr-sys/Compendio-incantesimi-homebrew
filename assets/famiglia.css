@@ -16,7 +16,7 @@
 .fam a.fam-tutte { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0 12px; color: inherit; font-size: .98rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .fam-kofi svg { fill: none; stroke: currentColor; }
 .fam a:focus-visible { outline: 3px solid var(--ac, var(--accent-primary, currentColor)); outline-offset: 2px; }
-@media (min-width: 760px) { .app-firma .fam-griglia { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .app-firma .fam-griglia { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media print { .fam { display: none !important; } }
 /* Privacy in fondo alle pagine e finestra «Elimina account» (js/elimina-account.js) */
 .app-firma a.fam-privacy, a.fam-privacy { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; font-size: .95rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }

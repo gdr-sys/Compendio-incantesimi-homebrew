@@ -7,7 +7,7 @@
 
 # Pocket Grimoire
 
-**Tutti gli incantesimi, in tasca.** Prima si chiamava Compendio Arcano e stava su gdr-sys.github.io: ora è su Cloudflare Pages (https://pocket-grimoire.pages.dev). Sul vecchio indirizzo una barra porta il grimorio salvato nel browser al nuovo con un clic (js/trasloco.js); chi usa l’accesso ritrova tutto comunque. Fa parte della famiglia di [Pocket GM Screen](https://pocketgmscreen.pages.dev/), [Pocket Bestiary](https://pocket-bestiary.pages.dev/), [Pocket Inventory](https://pocket-inventory.pages.dev/) e [Pocket Hero](https://pocket-hero.pages.dev/).
+**Tutti gli incantesimi, in tasca.** Prima si chiamava Compendio Arcano e stava su gdr-sys.github.io: ora è su Cloudflare Pages (https://pocket-grimoire.pages.dev). Sul vecchio indirizzo una barra porta il grimorio salvato nel browser al nuovo con un clic (js/trasloco.js); chi usa l’accesso ritrova tutto comunque. Fa parte della famiglia di [Pocket GM Screen](https://pocketgmscreen.pages.dev/), [Pocket Bestiary](https://pocket-bestiary.pages.dev/), [Pocket Inventory](https://pocket-inventory.pages.dev/), [Pocket Hero](https://pocket-hero.pages.dev/) e [Pocket Scribe](https://pocket-scribe.pages.dev/).
 
 È gratis e senza pubblicità: se ti è utile al tavolo, puoi [offrirmi un caffè su Ko-fi](https://ko-fi.com/noemimarcolini).
 
